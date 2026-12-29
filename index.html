@@ -68,8 +68,8 @@ body{overflow-x:hidden}
 <div>
 <p class="eyebrow" style="font-size:.88rem;font-weight:900">Chennai, India · Available to join immediately</p>
 <h1>Hey.. <span class="wave">👋</span> buddy, I'm Sanju</h1>
-<style>.wave{display:inline-block;transform-origin:70% 70%;}@keyframes wave{0%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(-8deg)}60%{transform:rotate(14deg)}80%{transform:rotate(-4deg)}}
-.mood{display:inline-block;}@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.12)}}}
+<style>.wave{display:inline-block;transform-origin:70% 70%;animation:wave 1.6s ease-in-out 3}@keyframes wave{0%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(-8deg)}60%{transform:rotate(14deg)}80%{transform:rotate(-4deg)}}
+.mood{display:inline-block;animation:bounce 1.8s ease-in-out infinite}@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.12)}}}
 </style>
 <script>var moods=['😇','🥳','🚀','💻','☁️','🔥'];var mi=0;setInterval(function(){mi=(mi+1)%moods.length;document.getElementById('mood').textContent=moods[mi];},15000);</script>
 <p style="font-weight:900;font-size:1.15em">Junior DevOps Engineer — Linux, AWS, Docker, Ansible, Bash</p>
@@ -91,8 +91,8 @@ body{overflow-x:hidden}
 </div></div>
 <style>.roadmap-wrap{padding:6px 0;margin:10px 0}
 .roadmap{display:flex;align-items:center;justify-content:space-between;gap:6px;overflow-x:auto;padding:14px 6px;scrollbar-width:none}
-.roadmap .node{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;height:84px;padding:8px 6px;box-sizing:border-box;border:2px solid #6d28d9;border-radius:28%;outline:1.5px solid #6d28d9;outline-offset:3px;justify-content:center;font-size:1.79rem;background:#fff;color:#111;}
-.roadmap .node .logo{filter:none}
+.roadmap .node{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;height:84px;padding:8px 6px;box-sizing:border-box;border:2px solid #111;border-radius:28%;outline:1.5px solid #111;outline-offset:3px;justify-content:center;font-size:1.79rem;background:#fff;color:#111;animation:borderrun 15s linear infinite;will-change:transform}
+.roadmap .node .logo{opacity:.45;animation:logoup 15s linear infinite;will-change:transform,opacity}
 .roadmap .node:nth-of-type(1),.roadmap .node:nth-of-type(1) .logo{animation-delay:0s}
 .roadmap .node:nth-of-type(3),.roadmap .node:nth-of-type(3) .logo{animation-delay:1.1s}
 .roadmap .node:nth-of-type(5),.roadmap .node:nth-of-type(5) .logo{animation-delay:2.2s}
@@ -100,11 +100,11 @@ body{overflow-x:hidden}
 .roadmap .node:nth-of-type(9),.roadmap .node:nth-of-type(9) .logo{animation-delay:4.4s}
 .roadmap .node:nth-of-type(11),.roadmap .node:nth-of-type(11) .logo{animation-delay:5.5s}
 @keyframes borderrun{0%,8%{border-color:#6d28d9;transform:scale(1.05)}14%,54%{border-color:#6d28d9;transform:scale(1)}60%,100%{border-color:#111;transform:scale(1)}}
-@keyframes logoup{0%,54%{filter:grayscale(0);transform:scale(1.05)}60%,100%{filter:grayscale(1);transform:scale(1)}}
+@keyframes logoup{0%,54%{opacity:1;transform:scale(1.08)}60%,100%{opacity:.45;transform:scale(1)}}
 .roadmap .node b{font-size:.86rem;color:#111}
 .roadmap .node:nth-of-type(13),.roadmap .node:nth-of-type(13) .logo{animation-delay:6.6s}
-.roadmap .arrow{color:#bbb;font-size:1.2rem;}
-@keyframes arrowrun{0%,8%{color:#6d28d9;transform:translateX(3px)}14%,54%{color:#6d28d9}60%,100%{color:#bbb}}</style>
+.roadmap .arrow{color:#bbb;font-size:1.2rem;animation:arrowrun 15s linear infinite}
+.roadmap .arrow:nth-of-type(2){animation-delay:.55s}.roadmap .arrow:nth-of-type(4){animation-delay:1.65s}.roadmap .arrow:nth-of-type(6){animation-delay:2.75s}.roadmap .arrow:nth-of-type(8){animation-delay:3.85s}.roadmap .arrow:nth-of-type(10){animation-delay:4.95s}.roadmap .arrow:nth-of-type(12){animation-delay:6.05s}@keyframes arrowrun{0%,8%{color:#6d28d9;transform:translateX(3px)}14%,54%{color:#6d28d9}60%,100%{color:#bbb}}</style>
 <section id="about"><h2>What I work with</h2>
 <div class="grid">
 <div class="card"><h3>Cloud &amp; DevOps</h3><p>Building on my Linux base — containers, pipelines and cloud basics, practised in public projects.</p><div class="tags"><span>AWS</span><span>Docker</span><span>GitHub Actions</span><span>Ansible</span><span>Git</span></div></div>
@@ -191,7 +191,7 @@ Building it on a small GPU taught me the real basics: model size, VRAM, permissi
 No cloud, no API bill — the answer is generated right on my machine.</p></div>
 
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0">
-<button type="button" class="workbtn" onclick="openFubLive()">▶ Live Preview</button>
+<button type="button" class="workbtn" onclick="openFubLive()">▶ Give a Try</button>
 <button type="button" class="workbtn" onclick="openFubHier()">🧬 Working Hierarchy</button>
 <button type="button" class="workbtn" onclick="openFubSetup()">🛠️ Setup &amp; Requirements</button>
 </div>
@@ -200,7 +200,7 @@ No cloud, no API bill — the answer is generated right on my machine.</p></div>
 
 <div class="fub-panel fub-pop-dark" id="fublivemodal">
 <button class="fub-x" onclick="closeFubLive()">✕</button>
-<div class="fub-head"><span class="fub-dot"></span><b>Fubbos — Live Preview</b><span class="fub-sub">local · qwen2.5-coder:3b · GPU</span></div>
+<div class="fub-head"><span class="fub-dot"></span><b>Fubbos</b><span class="fub-live"><span class="fub-live-dot"></span>LIVE</span><span class="fub-sub">Sanju's little local assistant · runs on my laptop</span></div>
 <div class="fub-body" id="fubbody">
 <div class="fub-msg bot">👋 Hi, I'm Fubbos — Sanju's small local assistant for DevOps basics, configuration management and Ansible. Try a question below.</div>
 </div>
@@ -310,7 +310,22 @@ python server.py                # open localhost:8000</div>
 .fub-input input{flex:1;margin:0;background:#1e1e2e;border:1px solid #3a3a52;color:#fff}
 .fub-input button{background:#6d28d9;padding:11px 20px}
 .fub-note{color:#9a9ab0;font-size:.86em;margin:12px 0 0}
-.fub-code{font-family:ui-monospace,Menlo,monospace;background:#0f0f14;color:#e8e8f0;border-radius:12px;padding:14px 16px;line-height:1.7;white-space:pre-wrap;font-size:.88rem;overflow-x:auto}
+
+/* Black with gold agent chat theme */
+#fublivemodal{background:#0d0d0d;color:#f3d27a;border:1px solid #8a6d1f;border-radius:18px;font-family:Georgia,'Times New Roman',serif}
+#fublivemodal .fub-head{border-bottom:1px solid #3d2f0e}
+#fublivemodal .fub-dot{background:#d4af37;box-shadow:none}
+#fublivemodal .fub-sub{color:#c9a84c}
+#fublivemodal .fub-msg.bot{background:#1a1a1a;color:#f3d27a;border:1px solid #8a6d1f;border-radius:16px 16px 16px 6px}
+#fublivemodal .fub-msg.me{background:#f3d27a;color:#141414;border:1px solid #f3d27a;border-radius:16px 16px 6px 16px}
+#fublivemodal .fub-chips button{background:transparent;color:#d4af37;border:1px solid #a8842a;font-family:inherit}
+#fublivemodal .fub-chips button:hover{background:#f3d27a;color:#141414}
+#fublivemodal .fub-input input{background:#080808;border:1px solid #a8842a;color:#f3d27a;font-family:inherit}
+#fublivemodal .fub-input input::placeholder{color:#9a7b2d}
+#fublivemodal .fub-input button{background:#f3d27a;color:#141414;font-family:inherit}
+#fublivemodal .fub-note{color:#c9a84c}
+#fublivemodal .fub-x{color:#d4af37}
+.fub-live{display:inline-flex;align-items:center;gap:6px;background:#d4af37;color:#141414;font-size:.72rem;font-weight:900;letter-spacing:.08em;padding:3px 10px;border-radius:999px}.fub-live-dot{width:8px;height:8px;border-radius:50%;background:#c0392b;animation:fubliveblink 1s ease-in-out infinite}@keyframes fubliveblink{0%,100%{opacity:1}50%{opacity:.15}}.fub-code{font-family:ui-monospace,Menlo,monospace;background:#0f0f14;color:#e8e8f0;border-radius:12px;padding:14px 16px;line-height:1.7;white-space:pre-wrap;font-size:.88rem;overflow-x:auto}
 </style>
 
 <div class="fub-modal" id="fubhiermodal" onclick="if(event.target===this)closeFubHier()"><div class="fub-pop fub-pop-light" style="max-width:540px"><button class="fub-x" onclick="closeFubHier()">✕</button><div class="fub-hier-card">
