@@ -171,6 +171,194 @@ function closeWork(){document.getElementById('workmodal').style.display='none';}
 function nextWork(){openWork((cur+1)%3);}
 </script>
 </section>
+
+<section id="fubbos">
+<h2>🤖 Fubbos — My Local AI DevOps Assistant</h2>
+<p style="font-size:1.12em">A small assistant I'm building, step by step, to handle <strong>DevOps basics, configuration management and Ansible</strong> — running fully on my own laptop.</p>
+
+<div class="fub-grid">
+<div>
+<div class="fub-qa"><h3>❓ What is it?</h3>
+<p>A humble local chatbot I built to learn and handle DevOps basics — Linux checks, configuration management and Ansible.<br>
+For now it answers questions on my laptop GPU; safe tool checks are the next step I'm working on.</p></div>
+
+<div class="fub-qa"><h3>💡 Why did I build it?</h3>
+<p>I wanted to understand AI automation from the ground up, without sending my data to the cloud or paying for every question.<br>
+Building it on a small GPU taught me the real basics: model size, VRAM, permissions and safe design.</p></div>
+
+<div class="fub-qa"><h3>⚙️ How does it work?</h3>
+<p>Ollama runs the <strong>qwen2.5-coder:3b</strong> model on my GTX 1650; a small Python server connects my chat page to it over localhost.<br>
+No cloud, no API bill — the answer is generated right on my machine.</p></div>
+
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0">
+<button class="workbtn" onclick="openFubLive()">▶ Live Preview</button>
+<button class="workbtn" onclick="openFubHier()">🧬 Working Hierarchy</button>
+<button class="workbtn" onclick="openFubSetup()">🛠️ Setup &amp; Requirements</button>
+</div>
+<div class="tags"><span>● Working: model on GPU</span><span>● Working: web chat</span><span>○ Next: DevOps tool checks</span><span>○ Next: Ansible with approval</span></div>
+</div>
+
+<p class="fub-leader">“Do you know what permissions to give your model to execute your automation?”<br>
+👑 You will be the leader — it acts only where you allow, and stops where you say stop.</p>
+
+<style>
+.fub-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:10px}
+@media(max-width:760px){.fub-grid{grid-template-columns:1fr}}
+.fub-qa{background:#fff;border:1px solid var(--line);border-left:5px solid #6d28d9;border-radius:14px;padding:14px 18px;margin:0 0 14px}
+.fub-qa h3{margin:0 0 6px}.fub-qa p{margin:0;color:var(--muted)}
+.fub-leader{font-size:1.28em;font-weight:900;line-height:1.55;background:transparent;color:var(--ink);border:5px double #111;border-radius:6px;padding:18px 20px;margin:22px 0;text-align:center}
+.fub-hier-card{background:#fff;color:#2e1065;border:2px solid #6d28d9;border-radius:20px;padding:22px;box-shadow:0 18px 44px rgba(23,32,43,.25)}
+.fub-hier-card h3{margin:0 0 16px;text-align:center}
+.skel{display:flex;flex-direction:column;align-items:center}
+.skel-node{width:100%;max-width:360px;text-align:center;background:#fff;color:#4c1d95;border:2px solid #6d28d9;border-radius:14px;padding:11px 14px;font-weight:700;line-height:1.4}
+.skel-node span{display:block;color:#7c3aed;font-weight:400;font-size:.86em}
+.skel-node.hot{background:#6d28d9;color:#fff;box-shadow:0 0 22px rgba(109,40,217,.65)}
+.skel-node.hot span{color:#e9e4ff}
+.skel-node.next{border-style:dashed;color:#6d28d9;background:#f5f3ff}
+.skel-arrow{color:#7c3aed;text-align:center;line-height:1.25;font-size:.9em;padding:3px 0}
+.skel-arrow.dashed{color:#8b5cf6}
+.fub-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100;align-items:center;justify-content:center;padding:18px}
+.fub-pop{width:100%;border-radius:20px;padding:24px;max-height:88vh;overflow:auto}
+.fub-pop-dark{background:#0f0f14;color:#e8e8f0;max-width:560px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.fub-pop-light{background:#fff;color:#111;max-width:680px}
+.fub-pop h3{margin-top:0;font-size:1.45rem}
+.fub-pop-light h4{margin:20px 0 8px;font-size:1.12rem}
+.fub-pop-light code{background:#f1eefc;padding:1px 7px;border-radius:6px;font-size:.92em}
+.fub-x{float:right;font-size:1.2rem;border:none;background:none;cursor:pointer;color:inherit}
+.fub-cancel{background:transparent;color:inherit;border:2px solid #6d28d9;padding:11px 24px}
+.fub-cancel:hover{background:#6d28d9;color:#fff}
+.fub-head{display:flex;align-items:center;gap:9px;border-bottom:1px solid #2a2a38;padding-bottom:12px}
+.fub-dot{width:11px;height:11px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.fub-sub{color:#9a9ab0;font-size:.85em;margin-left:auto;text-align:right}
+.fub-body{height:300px;overflow-y:auto;padding:14px 2px;display:flex;flex-direction:column;gap:10px}
+.fub-msg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.5;font-size:.98em}
+.fub-msg.bot{background:#1e1e2e;align-self:flex-start;border-bottom-left-radius:4px}
+.fub-msg.me{background:#6d28d9;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.fub-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.fub-chips button{background:#1e1e2e;color:#d8d8ea;border:1px solid #3a3a52;padding:7px 13px;font-size:.88em}
+.fub-chips button:hover{background:#6d28d9;color:#fff}
+.fub-input{display:flex;gap:9px}
+.fub-input input{flex:1;margin:0;background:#1e1e2e;border:1px solid #3a3a52;color:#fff}
+.fub-input button{background:#6d28d9;padding:11px 20px}
+.fub-note{color:#9a9ab0;font-size:.86em;margin:12px 0 0}
+.fub-code{font-family:ui-monospace,Menlo,monospace;background:#0f0f14;color:#e8e8f0;border-radius:12px;padding:14px 16px;line-height:1.7;white-space:pre-wrap;font-size:.88rem;overflow-x:auto}
+</style>
+
+<div class="fub-modal" id="fubhiermodal" onclick="if(event.target===this)closeFubHier()"><div class="fub-pop fub-pop-light" style="max-width:540px"><button class="fub-x" onclick="closeFubHier()">✕</button><div class="fub-hier-card">
+<h3>🧬 Working Hierarchy</h3>
+<div class="skel">
+<div class="skel-node">👤 User asks a question</div><div class="skel-arrow">│<br>▼</div>
+<div class="skel-node">💬 Chat page <span>dashboard.html</span></div><div class="skel-arrow">│<br>▼</div>
+<div class="skel-node">🐍 Python server <span>server.py → fubbos.py</span></div><div class="skel-arrow">│<br>▼</div>
+<div class="skel-node">🦙 Ollama service <span>systemd, localhost</span></div><div class="skel-arrow">│<br>▼</div>
+<div class="skel-node hot">🧠 qwen2.5-coder:3b <span>100% on GPU</span></div><div class="skel-arrow dashed">┆ next step, with my approval<br>▼</div>
+<div class="skel-node next">⚙️ DevOps basics · Config management · Ansible</div>
+</div></div></div>
+
+<div class="fub-modal" id="fublivemodal" onclick="if(event.target===this)closeFubLive()"><div class="fub-pop fub-pop-dark">
+<button class="fub-x" onclick="closeFubLive()">✕</button>
+<div class="fub-head"><span class="fub-dot"></span><b>Fubbos — Live Preview</b><span class="fub-sub">local · qwen2.5-coder:3b · GPU</span></div>
+<div class="fub-body" id="fubbody">
+<div class="fub-msg bot">👋 Hi, I'm Fubbos — Sanju's small local assistant for DevOps basics, configuration management and Ansible. Try a question below.</div>
+</div>
+<div class="fub-chips">
+<button onclick="fubAsk('What can you do for DevOps basics?')">DevOps basics?</button>
+<button onclick="fubAsk('How will you help with Ansible?')">Ansible?</button>
+<button onclick="fubAsk('How do permissions work?')">Permissions?</button>
+<button onclick="fubAsk('Why run AI locally?')">Why local?</button>
+</div>
+<div class="fub-input">
+<input id="fubq" placeholder="Ask Fubbos…" onkeydown="if(event.key==='Enter')fubSend()">
+<button onclick="fubSend()">Send</button>
+</div>
+<p class="fub-note">Interactive preview of the real interface. The actual model runs privately on my own machine — that's the whole point. 🔒</p>
+
+</div></div>
+
+<div class="fub-modal" id="fubsetupmodal" onclick="if(event.target===this)closeFubSetup()"><div class="fub-pop fub-pop-light">
+<button class="fub-x" onclick="closeFubSetup()">✕</button>
+<h3>🛠️ Build Your Own AI Agent — Setup</h3>
+<p>The basic requirements to build an AI agent like Fubbos, exactly how mine is set up.</p>
+
+<h4>🧱 Basic requirements</h4>
+<ul>
+<li><strong>Machine:</strong> Ubuntu 24.04 laptop with an NVIDIA GPU — mine is a GTX 1650 with 4 GB VRAM</li>
+<li><strong>GPU stack:</strong> NVIDIA driver + CUDA, so the model runs 100% on the GPU</li>
+<li><strong>Model runner:</strong> Ollama, running as a systemd service</li>
+<li><strong>Model:</strong> <code>qwen2.5-coder:3b</code> — 1.9 GB download, 4-bit quantized, about 2.2 GB VRAM while loaded</li>
+<li><strong>Code:</strong> Python 3.12, a virtual environment, and the <code>requests</code> library</li>
+<li><strong>Files I wrote:</strong> <code>fubbos.py</code> (model client + system prompt), <code>server.py</code> (web server), <code>dashboard.html</code> (chat page, no build step)</li>
+</ul>
+
+<h4>🚀 Setup, in order</h4>
+<div class="fub-code">nvidia-smi                      # check GPU + driver
+sudo apt install -y curl        # apt curl, not Snap
+# install Ollama with its official install script
+sudo systemctl enable --now ollama
+ollama pull qwen2.5-coder:3b    # ~1.9 GB
+ollama ps                       # must read: 100% GPU
+mkdir -p ~/fubbos &amp;&amp; cd ~/fubbos
+python3 -m venv .venv
+source .venv/bin/activate
+pip install requests
+python server.py                # open localhost:8000</div>
+
+<h4>🔐 Permissions — the leader decides</h4>
+<ul>
+<li>Project folder <code>750</code> — only my user can enter it</li>
+<li>Code files <code>640</code> — readable by me, changeable by nobody else</li>
+<li>Secrets file <code>600</code> — passwords and API keys readable only by me, never committed to Git</li>
+<li>Never <code>chmod 777</code>. Never run the agent as root.</li>
+<li>Next step: allowlisted DevOps checks and Ansible runs, only with my approval first.</li>
+</ul>
+
+
+<h4>🗺️ Roadmap</h4>
+<ul>
+<li>Tool calling: safe DevOps basics checks — uptime, disk, failed services</li>
+<li>Configuration management: help draft and review Ansible playbooks</li>
+<li>Approval gate: every system change needs my explicit yes</li>
+<li>Docker packaging for the web app, GPU stays on the host</li>
+</ul>
+
+</div></div>
+
+<script>
+function fubReply(q){
+q=q.toLowerCase();
+if(q.includes('ansible')||q.includes('config'))return "🅰️ Configuration management is where I'm growing: help draft and review Ansible playbooks — users, packages, services — and run them only after Sanju approves. For now, I answer and explain.";
+if(q.includes('devops')||q.includes('basic')||q.includes('disk')||q.includes('uptime')||q.includes('service'))return "⚙️ DevOps basics is my job: explain and, in my next step, safely check things like disk use, uptime and failed services — allowlisted checks only, with Sanju's approval.";
+if(q.includes('permission')||q.includes('sudo')||q.includes('root'))return "🔐 Least privilege, always: folder 750, code 640, secrets 600, never 777, never run as root. Sanju is the leader — I act only where he allows.";
+if(q.includes('local')||q.includes('privacy')||q.includes('cloud')||q.includes('why'))return "🔒 Local means private, free and offline-capable. No data leaves the machine, no API bill, and it works on a consumer GPU.";
+if(q.includes('model')||q.includes('qwen')||q.includes('gpu'))return "🧠 I run qwen2.5-coder:3b — a 3B model, 4-bit quantized to about 1.9 GB, so it fits fully in the GTX 1650's 4 GB VRAM and answers 100% on GPU.";
+if(q.includes('docker'))return "🐳 Docker packaging is planned: the web app in a container, Ollama and the GPU staying on the host.";
+if(q.includes('hello')||q.includes('hi'))return "👋 Hello! Ask me about DevOps basics, Ansible, or permissions.";
+if(q.includes('who')||q.includes('sanju')||q.includes('built'))return "🛠️ Sanju built me, step by step — Linux, Python, Ollama and a small GPU. I'm his learning project for DevOps basics and configuration management.";
+return "🤖 Good question. In this preview I answer from my setup notes — on Sanju's machine, the real model generates the answer locally on GPU. Try asking about Ansible or permissions.";
+}
+function fubAdd(text,who){
+var b=document.getElementById('fubbody');var d=document.createElement('div');
+d.className='fub-msg '+who;d.textContent=text;b.appendChild(d);b.scrollTop=b.scrollHeight;return d;
+}
+function fubAsk(q){
+fubAdd(q,'me');
+var t=fubAdd('Fubbos is thinking…','bot');
+setTimeout(function(){t.textContent=fubReply(q);var b=document.getElementById('fubbody');b.scrollTop=b.scrollHeight;},650);
+}
+function fubSend(){
+var i=document.getElementById('fubq');var q=i.value.trim();if(!q)return;i.value='';fubAsk(q);
+}
+function openFubHier(){document.getElementById('fubhiermodal').style.display='flex';}
+function closeFubHier(){document.getElementById('fubhiermodal').style.display='none';}
+function openFubLive(){document.getElementById('fublivemodal').style.display='flex';}
+function closeFubLive(){document.getElementById('fublivemodal').style.display='none';}
+function openFubSetup(){document.getElementById('fubsetupmodal').style.display='flex';}
+function closeFubSetup(){document.getElementById('fubsetupmodal').style.display='none';}
+</script>
+</section>
+
+
 <section id="work"><h2>Professional Experience</h2>
 <div class="card" style="margin-bottom:22px">
 <p style="margin:0 0 10px;font-weight:bold"><span style="font-size:1.15em;font-weight:900">Where I've worked</span></p>
