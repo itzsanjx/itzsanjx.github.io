@@ -198,65 +198,7 @@ No cloud, no API bill — the answer is generated right on my machine.</p></div>
 <div class="tags"><span>● Working: model on GPU</span><span>● Working: web chat</span><span>○ Next: DevOps tool checks</span><span>○ Next: Ansible with approval</span></div>
 </div>
 
-<p class="fub-leader">“Do you know what permissions to give your model to execute your automation?”<br>
-👑 You will be the leader — it acts only where you allow, and stops where you say stop.</p>
-
-<style>
-.fub-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:10px}
-@media(max-width:760px){.fub-grid{grid-template-columns:1fr}}
-.fub-qa{background:#fff;border:1px solid var(--line);border-left:5px solid #6d28d9;border-radius:14px;padding:14px 18px;margin:0 0 14px}
-.fub-qa h3{margin:0 0 6px}.fub-qa p{margin:0;color:var(--muted)}
-.fub-leader{font-size:1.28em;font-weight:900;line-height:1.55;background:transparent;color:var(--ink);border:5px double #111;border-radius:6px;padding:18px 20px;margin:22px 0;text-align:center}
-.fub-hier-card{background:#fff;color:#2e1065;border:2px solid #6d28d9;border-radius:20px;padding:22px}
-.fub-hier-card h3{margin:0 0 16px;text-align:center}
-.skel{display:flex;flex-direction:column;align-items:center}
-.skel-node{width:100%;max-width:360px;text-align:center;background:#fff;color:#4c1d95;border:2px solid #6d28d9;border-radius:14px;padding:11px 14px;font-weight:700;line-height:1.4}
-.skel-node span{display:block;color:#7c3aed;font-weight:400;font-size:.86em}
-.skel-node.hot{background:#6d28d9;color:#fff;}
-.skel-node.hot span{color:#e9e4ff}
-.skel-node.next{border-style:dashed;color:#6d28d9;background:#f5f3ff}
-.skel-arrow{color:#7c3aed;text-align:center;line-height:1.25;font-size:.9em;padding:3px 0}
-.skel-arrow.dashed{color:#8b5cf6}
-.fub-modal{transform:translateZ(0);display:flex;visibility:hidden;opacity:0;pointer-events:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100;align-items:center;justify-content:center;padding:18px}.fub-modal.open{visibility:visible;opacity:1;pointer-events:auto}.fub-open .roadmap *, .fub-open .mood{animation-play-state:paused!important}#fubbos .workbtn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.fub-pop{width:100%;border-radius:20px;padding:24px;max-height:88vh;overflow:auto}
-.fub-pop-dark{background:#0f0f14;color:#e8e8f0;max-width:560px}
-.fub-pop-light{background:#fff;color:#111;max-width:680px}
-.fub-pop h3{margin-top:0;font-size:1.45rem}
-.fub-pop-light h4{margin:20px 0 8px;font-size:1.12rem}
-.fub-pop-light code{background:#f1eefc;padding:1px 7px;border-radius:6px;font-size:.92em}
-.fub-x{float:right;font-size:1.2rem;border:none;background:none;cursor:pointer;color:inherit}
-.fub-cancel{background:transparent;color:inherit;border:2px solid #6d28d9;padding:11px 24px}
-.fub-cancel:hover{background:#6d28d9;color:#fff}
-.fub-head{display:flex;align-items:center;gap:9px;border-bottom:1px solid #2a2a38;padding-bottom:12px}
-.fub-dot{width:11px;height:11px;border-radius:50%;background:#22c55e;}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.fub-sub{color:#9a9ab0;font-size:.85em;margin-left:auto;text-align:right}
-.fub-body{height:300px;overflow-y:auto;padding:14px 2px;display:flex;flex-direction:column;gap:10px}
-.fub-msg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.5;font-size:.98em}
-.fub-msg.bot{background:#1e1e2e;align-self:flex-start;border-bottom-left-radius:4px}
-.fub-msg.me{background:#6d28d9;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.fub-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-.fub-chips button{background:#1e1e2e;color:#d8d8ea;border:1px solid #3a3a52;padding:7px 13px;font-size:.88em}
-.fub-chips button:hover{background:#6d28d9;color:#fff}
-.fub-input{display:flex;gap:9px}
-.fub-input input{flex:1;margin:0;background:#1e1e2e;border:1px solid #3a3a52;color:#fff}
-.fub-input button{background:#6d28d9;padding:11px 20px}
-.fub-note{color:#9a9ab0;font-size:.86em;margin:12px 0 0}
-.fub-code{font-family:ui-monospace,Menlo,monospace;background:#0f0f14;color:#e8e8f0;border-radius:12px;padding:14px 16px;line-height:1.7;white-space:pre-wrap;font-size:.88rem;overflow-x:auto}
-</style>
-
-<div class="fub-modal" id="fubhiermodal" onclick="if(event.target===this)closeFubHier()"><div class="fub-pop fub-pop-light" style="max-width:540px"><button class="fub-x" onclick="closeFubHier()">✕</button><div class="fub-hier-card">
-<h3>🧬 Working Hierarchy</h3>
-<div class="skel">
-<div class="skel-node">👤 User asks a question</div><div class="skel-arrow">│<br>▼</div>
-<div class="skel-node">💬 Chat page <span>dashboard.html</span></div><div class="skel-arrow">│<br>▼</div>
-<div class="skel-node">🐍 Python server <span>server.py → fubbos.py</span></div><div class="skel-arrow">│<br>▼</div>
-<div class="skel-node">🦙 Ollama service <span>systemd, localhost</span></div><div class="skel-arrow">│<br>▼</div>
-<div class="skel-node hot">🧠 qwen2.5-coder:3b <span>100% on GPU</span></div><div class="skel-arrow dashed">┆ next step, with my approval<br>▼</div>
-<div class="skel-node next">⚙️ DevOps basics · Config management · Ansible</div>
-</div></div></div>
-
-<div class="fub-modal" id="fublivemodal" onclick="if(event.target===this)closeFubLive()"><div class="fub-pop fub-pop-dark">
+<div class="fub-panel fub-pop-dark" id="fublivemodal">
 <button class="fub-x" onclick="closeFubLive()">✕</button>
 <div class="fub-head"><span class="fub-dot"></span><b>Fubbos — Live Preview</b><span class="fub-sub">local · qwen2.5-coder:3b · GPU</span></div>
 <div class="fub-body" id="fubbody">
@@ -274,9 +216,9 @@ No cloud, no API bill — the answer is generated right on my machine.</p></div>
 </div>
 <p class="fub-note">Interactive preview of the real interface. The actual model runs privately on my own machine — that's the whole point. 🔒</p>
 
-</div></div>
+</div>
 
-<div class="fub-modal" id="fubsetupmodal" onclick="if(event.target===this)closeFubSetup()"><div class="fub-pop fub-pop-light">
+<div class="fub-panel fub-pop-light" id="fubsetupmodal">
 <button class="fub-x" onclick="closeFubSetup()">✕</button>
 <h3>🛠️ Build Your Own AI Agent — Setup</h3>
 <p>The basic requirements to build an AI agent like Fubbos, exactly how mine is set up.</p>
@@ -322,7 +264,65 @@ python server.py                # open localhost:8000</div>
 <li>Docker packaging for the web app, GPU stays on the host</li>
 </ul>
 
-</div></div>
+</div>
+
+<p class="fub-leader">“Do you know what permissions to give your model to execute your automation?”<br>
+👑 You will be the leader — it acts only where you allow, and stops where you say stop.</p>
+
+<style>
+.fub-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:10px}
+@media(max-width:760px){.fub-grid{grid-template-columns:1fr}}
+.fub-qa{background:#fff;border:1px solid var(--line);border-left:5px solid #6d28d9;border-radius:14px;padding:14px 18px;margin:0 0 14px}
+.fub-qa h3{margin:0 0 6px}.fub-qa p{margin:0;color:var(--muted)}
+.fub-leader{font-size:1.28em;font-weight:900;line-height:1.55;background:transparent;color:var(--ink);border:5px double #111;border-radius:6px;padding:18px 20px;margin:22px 0;text-align:center}
+.fub-hier-card{background:#fff;color:#2e1065;border:2px solid #6d28d9;border-radius:20px;padding:22px}
+.fub-hier-card h3{margin:0 0 16px;text-align:center}
+.skel{display:flex;flex-direction:column;align-items:center}
+.skel-node{width:100%;max-width:360px;text-align:center;background:#fff;color:#4c1d95;border:2px solid #6d28d9;border-radius:14px;padding:11px 14px;font-weight:700;line-height:1.4}
+.skel-node span{display:block;color:#7c3aed;font-weight:400;font-size:.86em}
+.skel-node.hot{background:#6d28d9;color:#fff;}
+.skel-node.hot span{color:#e9e4ff}
+.skel-node.next{border-style:dashed;color:#6d28d9;background:#f5f3ff}
+.skel-arrow{color:#7c3aed;text-align:center;line-height:1.25;font-size:.9em;padding:3px 0}
+.skel-arrow.dashed{color:#8b5cf6}
+.fub-modal{transform:translateZ(0);display:flex;visibility:hidden;opacity:0;pointer-events:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100;align-items:center;justify-content:center;padding:18px}.fub-modal.open{visibility:visible;opacity:1;pointer-events:auto}.fub-panel{display:none;margin:18px 0;border-radius:20px;padding:24px}.fub-panel.open{display:block}.fub-open .roadmap *, .fub-open .mood{animation-play-state:paused!important}#fubbos .workbtn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fub-pop{width:100%;border-radius:20px;padding:24px;max-height:88vh;overflow:auto}
+.fub-pop-dark{background:#0f0f14;color:#e8e8f0;max-width:560px}
+.fub-pop-light{background:#fff;color:#111;max-width:680px}
+.fub-pop h3{margin-top:0;font-size:1.45rem}
+.fub-pop-light h4{margin:20px 0 8px;font-size:1.12rem}
+.fub-pop-light code{background:#f1eefc;padding:1px 7px;border-radius:6px;font-size:.92em}
+.fub-x{float:right;font-size:1.2rem;border:none;background:none;cursor:pointer;color:inherit}
+.fub-cancel{background:transparent;color:inherit;border:2px solid #6d28d9;padding:11px 24px}
+.fub-cancel:hover{background:#6d28d9;color:#fff}
+.fub-head{display:flex;align-items:center;gap:9px;border-bottom:1px solid #2a2a38;padding-bottom:12px}
+.fub-dot{width:11px;height:11px;border-radius:50%;background:#22c55e;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.fub-sub{color:#9a9ab0;font-size:.85em;margin-left:auto;text-align:right}
+.fub-body{height:300px;overflow-y:auto;padding:14px 2px;display:flex;flex-direction:column;gap:10px}
+.fub-msg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.5;font-size:.98em}
+.fub-msg.bot{background:#1e1e2e;align-self:flex-start;border-bottom-left-radius:4px}
+.fub-msg.me{background:#6d28d9;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.fub-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.fub-chips button{background:#1e1e2e;color:#d8d8ea;border:1px solid #3a3a52;padding:7px 13px;font-size:.88em}
+.fub-chips button:hover{background:#6d28d9;color:#fff}
+.fub-input{display:flex;gap:9px}
+.fub-input input{flex:1;margin:0;background:#1e1e2e;border:1px solid #3a3a52;color:#fff}
+.fub-input button{background:#6d28d9;padding:11px 20px}
+.fub-note{color:#9a9ab0;font-size:.86em;margin:12px 0 0}
+.fub-code{font-family:ui-monospace,Menlo,monospace;background:#0f0f14;color:#e8e8f0;border-radius:12px;padding:14px 16px;line-height:1.7;white-space:pre-wrap;font-size:.88rem;overflow-x:auto}
+</style>
+
+<div class="fub-modal" id="fubhiermodal" onclick="if(event.target===this)closeFubHier()"><div class="fub-pop fub-pop-light" style="max-width:540px"><button class="fub-x" onclick="closeFubHier()">✕</button><div class="fub-hier-card">
+<h3>🧬 Working Hierarchy</h3>
+<div class="skel">
+<div class="skel-node">👤 User asks a question</div><div class="skel-arrow">│<br>▼</div>
+<div class="skel-node">💬 Chat page <span>dashboard.html</span></div><div class="skel-arrow">│<br>▼</div>
+<div class="skel-node">🐍 Python server <span>server.py → fubbos.py</span></div><div class="skel-arrow">│<br>▼</div>
+<div class="skel-node">🦙 Ollama service <span>systemd, localhost</span></div><div class="skel-arrow">│<br>▼</div>
+<div class="skel-node hot">🧠 qwen2.5-coder:3b <span>100% on GPU</span></div><div class="skel-arrow dashed">┆ next step, with my approval<br>▼</div>
+<div class="skel-node next">⚙️ DevOps basics · Config management · Ansible</div>
+</div></div></div>
 
 <script>
 function fubReply(q){
